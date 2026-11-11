@@ -34,7 +34,7 @@ def max_index(X):
     Raises
     ------
     ValueError
-        If the input is not a numpy array or
+        If the input is not a numpy array orgit status
         if the shape is not 2D.
     """
 def max_index(X):
