@@ -51,9 +51,9 @@ def max_index(X):
     n_samples = X.shape[0]
     n_features = X.shape[1]
 
-    n = n_samples * n_features 
+    n = n_samples * n_features
 
-    maximum = None  
+    maximum = None
     for k in range(n):  # k  = i * n_features + j 
         i_bis = k // n_features
         j_bis = k % n_features
@@ -91,6 +91,6 @@ def wallis_product(n_terms):
         raise ValueError("The n_terms input is negative")
     else:
         for k in range(1, n_terms+1):
-            pi *= (4*(k**2))/(4*(k**2) -1) 
+            pi *= (4 * (k**2))/(4 * (k**2) - 1)
 
     return pi
