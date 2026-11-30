@@ -54,7 +54,7 @@ def max_index(X):
     n = n_samples * n_features
 
     maximum = None
-    for k in range(n):  # k  = i * n_features + j 
+    for k in range(n):  # k  = i * n_features + j
         i_bis = k // n_features
         j_bis = k % n_features
 
