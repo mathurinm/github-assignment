@@ -23,14 +23,13 @@ import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.base import ClassifierMixin
 from sklearn.utils.validation import check_X_y
-from sklearn.utils.validation import check_array
 from sklearn.utils.validation import check_is_fitted
 from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
@@ -40,12 +39,11 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
 
         And describe parameters
         """
-        X, y = check_X_y(X, y)
+        X, y = validate_data(self, X, y)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
-        self.n_features_in_ = X.shape[1]
-
-        # XXX fix
+        self.X_train_ = X
+        self.y_train_ = y
         return self
 
     def predict(self, X):
@@ -54,13 +52,15 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         And describe parameters
         """
         check_is_fitted(self)
-        X = check_array(X)
-        y_pred = np.full(
-            shape=len(X), fill_value=self.classes_[0],
-            dtype=self.classes_.dtype
-        )
+        X = validate_data(self, X, reset=False)
 
-        # XXX fix
+        # Squared Euclidean distances, shape (n_test, n_train)
+        dists = (
+            np.sum(X ** 2, axis=1)[:, np.newaxis]
+            - 2 * X @ self.X_train_.T
+            + np.sum(self.X_train_ ** 2, axis=1)[np.newaxis, :]
+        )
+        y_pred = self.y_train_[np.argmin(dists, axis=1)]
         return y_pred
 
     def score(self, X, y):
@@ -71,5 +71,4 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         X, y = check_X_y(X, y)
         y_pred = self.predict(X)
 
-        # XXX fix
-        return y_pred.sum()
+        return np.mean(y_pred == y)
