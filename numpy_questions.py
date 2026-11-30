@@ -42,6 +42,26 @@ def max_index(X):
 
     # TODO
 
+    if not isinstance(X, np.darray):
+        raise ValueError("The input is not a numpy array")
+
+    if len(X.shape) != 2:
+        raise ValueError("The shape of the input is not 2D")
+
+    n_samples = X.shape[0]
+    n_features = X.shape[1]
+
+    n = n_samples * n_features 
+
+    maximum = None  
+    for k in range(n):  # k  = i * n_features + j 
+        i_bis = k // n_features
+        j_bis = k % n_features
+
+        if maximum is None or X[i_bis][j_bis] >= maximum:
+            maximum = X[i_bis][j_bis]
+            i, j = i_bis, j_bis
+
     return i, j
 
 
@@ -64,4 +84,13 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+
+    pi = 2.0
+
+    if n_terms < 0:
+        raise ValueError("The n_terms input is negative")
+    else:
+        for k in range(1, n_terms+1):
+            pi *= (4*(k**2))/(4*(k**2) -1) 
+
+    return pi
