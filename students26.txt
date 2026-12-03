@@ -1,13 +1,16 @@
 Megha	Agarwal
-Samira	Aldybergenova
+Samira	Aldybergenova X
 Giulia	Amore X
 Maxime	Arbey X
 Francesco	Azzarello   X
-Emile	Bassil
-Clément	Bayle
+Emile	Bassil X
+Clément	Bayle X
 Niccolo	Benetti X
+Emile	Bassil X
+Clément	Bayle X
+Niccolo	Benetti
 Omar	Benharbit  X
-Mattis	Berenthal
+Mattis	Berenthal X 
 Tiphaine	Berthou X
 Arthur	Bertrand X
 Noé	Besson X
@@ -28,7 +31,7 @@ Blanche	Delaunay X
 Martin	Demeulenaere
 Nada	Dhem
 Abel	Dornbusch x
-Nikita	Dovban
+Nikita	Dovban X
 Joseph	Dray
 Bogdan	Duffaud X
 Samy	El Quitouni El Idrissi
@@ -36,18 +39,18 @@ Mohamed	Elgamil X
 Kim-Louis	Frotier De Bagneux X
 Hayden	Gatlin X
 Yonas	Grossard-Amin X
-Quiterie	Guignard
+Quiterie	Guignard X 
 Thomas	Hammer
 Vittoria	Hu X
 Margaux	Jacobelli X
-Ajay	Jampana
+Ajay	Jampana X
 Martin	Jomier
 Hugo	Keothavong X
-Eliza	Kimball
+Eliza	Kimball X
 Szymon	Konieczny	X
 Cyprien	Kutek X
 Guillaume	Leopold
-Léonard	Levy
+Léonard	Levy X
 Lucas	Lonegro Gurfinkel X
 Elisa	Marlow X
 Mathurin	Massias
@@ -61,15 +64,15 @@ Louis	PetitdidierX
 Victor	Piana X
 Ben	Poppe X 
 Delphine	Provost X 
-Jakub	Radon
+Jakub	Radon X
 Riccardo	Rinaudo X
 Laslo	Rose X
 Ilan	Rousseau X
 Maria	Saber
-Matteo	Sainton
-Stefanie	Samaha
+Matteo	Sainton X
+Stefanie	Samaha X
 Irene	Santesteban Frances X
-Nathan	Serfaty
+Nathan	Serfaty X
 Shreyas	Sridharan
 Rithika	Susan Abraham
 Alessandro	Tavolato X
