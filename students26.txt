@@ -6,9 +6,6 @@ Francesco	Azzarello   X
 Emile	Bassil X
 Clément	Bayle X
 Niccolo	Benetti X
-Emile	Bassil X
-Clément	Bayle X
-Niccolo	Benetti
 Omar	Benharbit  X
 Mattis	Berenthal X 
 Tiphaine	Berthou X
