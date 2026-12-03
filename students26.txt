@@ -41,7 +41,7 @@ Thomas	Hammer
 Vittoria	Hu X
 Margaux	Jacobelli X
 Ajay	Jampana X
-Martin	Jomier
+Martin	Jomier X
 Hugo	Keothavong X
 Eliza	Kimball X
 Szymon	Konieczny	X
