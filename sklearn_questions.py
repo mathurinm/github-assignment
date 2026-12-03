@@ -30,28 +30,48 @@ from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
 
     def fit(self, X, y):
-        """Write docstring.
+        """Store the training samples and their labels.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray of shape (n_samples, n_features)
+            The training samples.
+        y : ndarray of shape (n_samples,)
+            The training labels.
+
+        Returns
+        -------
+        self : OneNearestNeighbor
+            The fitted classifier.
         """
         X, y = check_X_y(X, y)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
         self.n_features_in_ = X.shape[1]
 
-        # XXX fix
+        self.X_ = X
+        self.y_ = y
+
         return self
 
     def predict(self, X):
-        """Write docstring.
+        """Predict the label of each sample.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray of shape (n_samples, n_features)
+            The samples to classify.
+
+        Returns
+        -------
+        y_pred : ndarray of shape (n_samples,)
+            The labels of the nearest training samples.
         """
         check_is_fitted(self)
         X = check_array(X)
@@ -60,16 +80,33 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
             dtype=self.classes_.dtype
         )
 
-        # XXX fix
+        X = validate_data(self, X, reset=False)
+
+        for i in range(len(X)):
+            distances = np.sqrt(
+                np.sum((self.X_ - X[i]) ** 2, axis=1)
+            )
+            nearest = np.argmin(distances)
+            y_pred[i] = self.y_[nearest]
+
         return y_pred
 
     def score(self, X, y):
-        """Write docstring.
+        """Compute the classification accuracy.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray of shape (n_samples, n_features)
+            The samples to classify.
+        y : ndarray of shape (n_samples,)
+            The true labels.
+
+        Returns
+        -------
+        accuracy : float
+            The fraction of correctly classified samples.
         """
         X, y = check_X_y(X, y)
         y_pred = self.predict(X)
 
-        # XXX fix
-        return y_pred.sum()
+        return float(np.mean(y_pred == y))
