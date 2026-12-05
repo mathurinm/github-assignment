@@ -40,7 +40,11 @@ def max_index(X):
     i = 0
     j = 0
 
-    # TODO
+    if not isinstance(X, np.ndarray) or X.ndim != 2:
+        raise ValueError("X must be a 2D numpy array")
+
+    # argmax works on the flattened array, so we map it back to (row, col)
+    i, j = np.unravel_index(np.argmax(X), X.shape)
 
     return i, j
 
