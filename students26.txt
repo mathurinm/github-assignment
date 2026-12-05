@@ -37,7 +37,7 @@ Kim-Louis	Frotier De Bagneux X
 Hayden	Gatlin X
 Yonas	Grossard-Amin X
 Quiterie	Guignard X 
-Thomas	Hammer
+Thomas	Hammer X
 Vittoria	Hu X
 Margaux	Jacobelli X
 Ajay	Jampana X
