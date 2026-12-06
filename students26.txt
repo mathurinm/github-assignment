@@ -16,7 +16,7 @@ Emilie	Castellani X
 Rubén	Castillo Fernández X
 Arnaud	Cazanave X
 Gaspard	Ceccato X
-Masson	Chacon Cabrera
+Masson	Chacon Cabrera X
 Kéo	Chupin
 David	Cîrnici X
 Clément	Combe X
@@ -37,7 +37,7 @@ Kim-Louis	Frotier De Bagneux X
 Hayden	Gatlin X
 Yonas	Grossard-Amin X
 Quiterie	Guignard X 
-Thomas	Hammer
+Thomas	Hammer X
 Vittoria	Hu X
 Margaux	Jacobelli X
 Ajay	Jampana X
