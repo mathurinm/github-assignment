@@ -23,53 +23,74 @@ import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.base import ClassifierMixin
 from sklearn.utils.validation import check_X_y
-from sklearn.utils.validation import check_array
 from sklearn.utils.validation import check_is_fitted
 from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
 
     def fit(self, X, y):
-        """Write docstring.
+        """Store the training data and associated labels.
 
-        And describe parameters
+        Parameters
+        X : ndarray
+            Training samples.
+        y : ndarray
+            Labels of the training samples.
+
+        Returns
+        self : OneNearestNeighbor
+            Fitted classifier.
         """
-        X, y = check_X_y(X, y)
+        X, y = validate_data(self, X, y)
         check_classification_targets(y)
-        self.classes_ = np.unique(y)
-        self.n_features_in_ = X.shape[1]
 
-        # XXX fix
+        self.classes_ = np.unique(y)
+        self.X_train_ = X.copy()
+        self.y_train_ = y.copy()
+
         return self
 
     def predict(self, X):
-        """Write docstring.
+        """Predict the label of each input sample.
 
-        And describe parameters
+        Parameters
+        X : ndarray
+            Samples to classify.
+
+        Returns
+        y_pred : ndarray
+            Predicted labels.
         """
         check_is_fitted(self)
-        X = check_array(X)
-        y_pred = np.full(
-            shape=len(X), fill_value=self.classes_[0],
-            dtype=self.classes_.dtype
-        )
+        X = validate_data(self, X, reset=False)
+        y_pred = np.empty(len(X), dtype=self.classes_.dtype)
 
-        # XXX fix
+        for i, sample in enumerate(X):
+            diff = self.X_train_.astype(float) - sample
+            dist_sq = np.sum(diff**2, axis=1)
+            closest = np.argmin(dist_sq)
+            y_pred[i] = self.y_train_[closest]
+
         return y_pred
 
     def score(self, X, y):
-        """Write docstring.
+        """Compute the accuracy of the classifier.
 
-        And describe parameters
+        Parameters
+        X : ndarray
+            Samples to classify.
+        y : ndarray
+            True labels.
+        accuracy : float
+            Proportion of correct predictions.
         """
         X, y = check_X_y(X, y)
         y_pred = self.predict(X)
 
-        # XXX fix
-        return y_pred.sum()
+        return np.mean(y_pred == y)
