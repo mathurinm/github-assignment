@@ -5,7 +5,7 @@ Maxime	Arbey X
 Francesco	Azzarello   X
 Emile	Bassil X
 Clément	Bayle X
-Niccolo	Benetti
+Niccolo	Benetti X
 Omar	Benharbit  X
 Mattis	Berenthal X 
 Tiphaine	Berthou X
@@ -16,7 +16,7 @@ Emilie	Castellani X
 Rubén	Castillo Fernández X
 Arnaud	Cazanave X
 Gaspard	Ceccato X
-Masson	Chacon Cabrera
+Masson	Chacon Cabrera X
 Kéo	Chupin
 David	Cîrnici X
 Clément	Combe X
@@ -37,11 +37,11 @@ Kim-Louis	Frotier De Bagneux X
 Hayden	Gatlin X
 Yonas	Grossard-Amin X
 Quiterie	Guignard X 
-Thomas	Hammer
+Thomas	Hammer X
 Vittoria	Hu X
 Margaux	Jacobelli X
 Ajay	Jampana X
-Martin	Jomier
+Martin	Jomier X
 Hugo	Keothavong X
 Eliza	Kimball X
 Szymon	Konieczny	X
@@ -70,7 +70,7 @@ Matteo	Sainton X
 Stefanie	Samaha X
 Irene	Santesteban Frances X
 Nathan	Serfaty X
-Shreyas	Sridharan
+Shreyas	Sridharan X
 Rithika	Susan Abraham
 Alessandro	Tavolato X
 Francesco	Tavolato X
