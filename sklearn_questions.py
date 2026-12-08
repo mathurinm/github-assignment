@@ -46,7 +46,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         The training targets.
     """
 
-    def __init__(self): # noqa: D107
+    def __init__(self):  # noqa: D107
         pass
 
     def fit(self, X, y):
