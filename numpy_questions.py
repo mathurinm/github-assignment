@@ -41,26 +41,11 @@ def max_index(X):
         raise ValueError("X must be a numpy array")
     if X.ndim != 2:
         raise ValueError("X must be a 2D array")
-    i = 0
-    j = 0
-    n_samples, n_features = np.shape(X)
-    maxi = 0
-    for k in range(n_samples):
-        for l in range(n_features):
-            if X[k][l] > maxi:
-                maxi = X[k][l]
-                i = k
-                j = l
-    return i, j
+    i, j = np.unravel_index(np.argmax(X), X.shape)
+    return int(i), int(j)
 
 
 def wallis_product(n_terms):
-    if n_terms == 0:
-        return 1
-    pi = 1
-    for k in range(1, n_terms+1):
-        pi *= (4*(k**2))/((4*(k**2))-1)
-    return 2*pi
     """Implement the Wallis product to compute an approximation of pi.
 
     See:
@@ -79,4 +64,7 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+    if n_terms == 0:
+        return 1.
+    k = np.arange(1, n_terms + 1)
+    return 2 * np.prod(4 * k**2 / (4 * k**2 - 1))

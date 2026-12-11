@@ -22,15 +22,13 @@ for the methods you code and for the class. The docstring will be checked using
 import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.base import ClassifierMixin
-from sklearn.utils.validation import check_X_y
-from sklearn.utils.validation import check_array
 from sklearn.utils.validation import check_is_fitted
 from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
@@ -50,10 +48,9 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         self : object
             The fitted estimator.
         """
-        X, y = check_X_y(X, y)
+        X, y = validate_data(self, X, y)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
-        self.n_features_in_ = X.shape[1]
         self.X_train_ = X
         self.y_train_ = y
         return self
@@ -72,7 +69,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
             The predicted class for each sample.
         """
         check_is_fitted(self)
-        X = check_array(X)
+        X = validate_data(self, X, reset=False)
         y_pred = np.full(
             shape=len(X), fill_value=self.classes_[0],
             dtype=self.classes_.dtype
@@ -100,6 +97,5 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         score : float
             The fraction of correctly classified samples.
         """
-        X, y = check_X_y(X, y)
         y_pred = self.predict(X)
         return np.mean(y_pred == y)
