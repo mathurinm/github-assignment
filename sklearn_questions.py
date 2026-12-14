@@ -25,11 +25,11 @@ from sklearn.base import ClassifierMixin
 from sklearn.utils.validation import check_X_y
 from sklearn.utils.validation import check_array
 from sklearn.utils.validation import check_is_fitted
-from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
-class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent comes before generic 
+# specific parent comes before generic
+class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
     """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
@@ -40,7 +40,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent come
 
         Parameters
         ----------
-        X : 2D ndarray of shape (n_samples_train, n_features) 
+        X : 2D ndarray of shape (n_samples_train, n_features)
             The design matrix.
         y : 1D ndarray of shape (n_samples,)
             The target.
@@ -48,7 +48,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent come
         Returns
         -------
         self : OneNearestNeighbor
-            The fitted classifier. 
+            The fitted classifier.
         """
         X, y = check_X_y(X, y)
         check_classification_targets(y)
@@ -62,16 +62,16 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent come
 
     def predict(self, X):
         """Return the predicted class of the points.
-    
+
         Parameters
         ----------
         X : 2D ndarray of shape (n_samples_test, n_features)
             The samples to classify.
-        
+
         Returns
         -------
-        y_pred : 1D ndarray of shape (n_samples_test,) 
-            The predicted class label for each sample.  
+        y_pred : 1D ndarray of shape (n_samples_test,)
+            The predicted class label for each sample.
         """
         check_is_fitted(self)
         X = check_array(X)
@@ -85,12 +85,16 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent come
             dtype=self.classes_.dtype
         )
         for i, x in enumerate(X):
-            distances = np.sum((self.X_ - x)**2, axis=1) 
-            # broadcasting method to subtract the X from every training row; 
+            distances = np.sum((self.X_ - x)**2, axis=1)
+            # broadcasting method to subtract the X from every training row;
             # the subtracted values are then squared and summed
-            y_pred[i] = self.y_[np.argmin(distances)] 
-            # array of predictions takes the value of of the closest true y value classification to the x point
-            # note that we use argmin to retrieve the position of the smallest distance, and not the distance itself
+            y_pred[i] = self.y_[np.argmin(distances)]
+            # array of predictions takes
+            # the value of of the closest
+            # true y value classification to
+            # the x point
+            # note that we use argmin to retrieve the position of the smallest
+            # distance, and not the distance itself
 
         return y_pred
 
@@ -103,11 +107,11 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator): # specific parent come
             The samples to classify.
         y : 1D ndarray of shape (n_samples,)
             The true classification of each point.
-        
+
         Returns
         -------
-        accuracy : float 
-            The proportion of correctly-classified samples. 
+        accuracy : float
+            The proportion of correctly-classified samples.
         """
         X, y = check_X_y(X, y)
         y_pred = self.predict(X)
