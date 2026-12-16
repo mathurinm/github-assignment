@@ -75,7 +75,7 @@ Rithika	Susan Abraham
 Alessandro	Tavolato X
 Francesco	Tavolato X
 Lise	Teyssier X
-Luigi	Tintinaglia
+Luigi	Tintinaglia X
 Maurice	Van Den Boogaerde X
 Anna	Troppina X
 Camille	ValenciennesX
