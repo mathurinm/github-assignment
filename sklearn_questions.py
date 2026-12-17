@@ -22,54 +22,73 @@ for the methods you code and for the class. The docstring will be checked using
 import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.base import ClassifierMixin
-from sklearn.utils.validation import check_X_y
-from sklearn.utils.validation import check_array
+from sklearn.utils.validation import check_consistent_length
 from sklearn.utils.validation import check_is_fitted
+from sklearn.utils.validation import column_or_1d
 from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier.
+
+    Predicts the class of the closest training point (Euclidean distance).
+    """
 
     def __init__(self):  # noqa: D107
         pass
 
     def fit(self, X, y):
-        """Write docstring.
+        """Fit the model on the training data.
 
-        And describe parameters
+        Parameters
+        X : array of shape (n_samples, n_features)
+            Training data.
+        y : array of shape (n_samples,)
+            Labels of the training data.
+
+        Returns self : OneNearestNeighbor
+            The fitted model.
         """
-        X, y = check_X_y(X, y)
+        X, y = validate_data(self, X, y)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
-        self.n_features_in_ = X.shape[1]
-
-        # XXX fix
+        self.X_train_ = X
+        self.y_train_ = y
         return self
 
     def predict(self, X):
-        """Write docstring.
+        """Predict the labels of X using the nearest training point.
 
-        And describe parameters
+        Parameters
+        X : array of shape (n_samples, n_features)
+            Data to predict.
+
+        Returns y_pred : array of shape (n_samples,)
+            Predicted labels.
         """
         check_is_fitted(self)
-        X = check_array(X)
-        y_pred = np.full(
-            shape=len(X), fill_value=self.classes_[0],
-            dtype=self.classes_.dtype
-        )
+        X = validate_data(self, X, reset=False)
 
-        # XXX fix
-        return y_pred
+        diff = X[:, np.newaxis, :] - self.X_train_[np.newaxis, :, :] # like seen in class, last one not necessary
+        sq_distances = np.sum(diff ** 2, axis=2)
+        nearest = np.argmin(sq_distances, axis=1)
+
+        return self.y_train_[nearest]
 
     def score(self, X, y):
-        """Write docstring.
+        """Compute the accuracy of the model on X and y.
 
-        And describe parameters
+        Parameters
+        X : array of shape (n_samples, n_features)
+            Test data.
+        y : array of shape (n_samples,)
+            True labels.
+
+        Returns score : float
+            Proportion of correctly classified samples.
         """
-        X, y = check_X_y(X, y)
         y_pred = self.predict(X)
-
-        # XXX fix
-        return y_pred.sum()
+        y = column_or_1d(y)
+        check_consistent_length(y, y_pred)
+        return np.mean(y_pred == y)
