@@ -33,7 +33,7 @@ def max_index(X):
     if X.ndim != 2:
         raise ValueError(f"The input must be 2D, got {X.ndim}D instead.")
 
-    i, j = np.unravel_index(np.argmax(X), X.shape) # to (i, j) shape
+    i, j = np.unravel_index(np.argmax(X), X.shape)  # to (i, j) shape
 
     return int(i), int(j)
 

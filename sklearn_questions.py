@@ -70,7 +70,8 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         check_is_fitted(self)
         X = validate_data(self, X, reset=False)
 
-        diff = X[:, np.newaxis, :] - self.X_train_[np.newaxis, :, :] # like seen in class, last one not necessary
+        # like seen in class, last one not necessary
+        diff = X[:, np.newaxis, :] - self.X_train_[np.newaxis, :, :]
         sq_distances = np.sum(diff ** 2, axis=2)
         nearest = np.argmin(sq_distances, axis=1)
 
