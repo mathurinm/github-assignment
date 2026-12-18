@@ -37,12 +37,16 @@ def max_index(X):
         If the input is not a numpy array or
         if the shape is not 2D.
     """
-    i = 0
-    j = 0
+    if not isinstance(X, np.ndarray):
+        raise ValueError("X must be a numpy array.")
+    if X.ndim != 2:
+        raise ValueError(f"X must be 2D, got an array with {X.ndim} dims.")
 
-    # TODO
+    # argmax works on the flattened array, unravel_index maps the flat
+    # position back to (row, column)
+    i, j = np.unravel_index(np.argmax(X), X.shape)
 
-    return i, j
+    return int(i), int(j)
 
 
 def wallis_product(n_terms):
@@ -62,6 +66,12 @@ def wallis_product(n_terms):
     pi : float
         The approximation of order `n_terms` of pi using the Wallis product.
     """
-    # XXX : The n_terms is an int that corresponds to the number of
-    # terms in the product. For example 10000.
-    return 0.
+    if n_terms == 0:
+        return 1.
+
+    # pi / 2 = prod_{k >= 1} 4k^2 / (4k^2 - 1)
+    k = np.arange(1, n_terms + 1, dtype=float)
+    four_k_squared = 4 * k ** 2
+    product = np.prod(four_k_squared / (four_k_squared - 1))
+
+    return 2 * product
