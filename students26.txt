@@ -17,7 +17,7 @@ Rubén	Castillo Fernández X
 Arnaud	Cazanave X
 Gaspard	Ceccato X
 Masson	Chacon Cabrera X
-Kéo	Chupin
+Kéo	Chupin X
 David	Cîrnici X
 Clément	Combe X
 Pierre-Antoine	Comby
