@@ -17,13 +17,13 @@ Rubén	Castillo Fernández X
 Arnaud	Cazanave X
 Gaspard	Ceccato X
 Masson	Chacon Cabrera X
-Kéo	Chupin
+Kéo	Chupin X
 David	Cîrnici X
 Clément	Combe X
 Pierre-Antoine	Comby
 Thomas	Croquez
 Emma	Cussenot
-Maxime	De Jong
+Maxime	De Jong X
 Blanche	Delaunay X
 Martin	Demeulenaere
 Nada	Dhem X
@@ -71,7 +71,7 @@ Stefanie	Samaha X
 Irene	Santesteban Frances X
 Nathan	Serfaty X
 Shreyas	Sridharan X
-Rithika	Susan Abraham
+Rithika	Susan Abraham X
 Alessandro	Tavolato X
 Francesco	Tavolato X
 Lise	Teyssier X
