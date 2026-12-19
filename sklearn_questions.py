@@ -19,57 +19,87 @@ Finally, you need to write docstring similar to the one in `numpy_questions`
 for the methods you code and for the class. The docstring will be checked using
 `pydocstyle` that you can also call at the root of the repo.
 """
+
 import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.base import ClassifierMixin
 from sklearn.utils.validation import check_X_y
-from sklearn.utils.validation import check_array
 from sklearn.utils.validation import check_is_fitted
 from sklearn.utils.validation import validate_data
 from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    "OneNearestNeighbor classifier."
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
 
     def fit(self, X, y):
-        """Write docstring.
+        """Store the training data.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray
+            Training features.
+        y : ndarray
+            Training labels.
+
+        Returns
+        -------
+        self
+            Fitted classifier.
         """
-        X, y = check_X_y(X, y)
+        X, y = validate_data(self, X, y, dtype=float)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
-        self.n_features_in_ = X.shape[1]
+        self.X_ = X
+        self.y_ = y
 
-        # XXX fix
         return self
 
     def predict(self, X):
-        """Write docstring.
+        """Predict the labels of the input samples.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray
+            Input features.
+
+        Returns
+        -------
+        y_pred : ndarray
+            Predicted labels.
         """
         check_is_fitted(self)
-        X = check_array(X)
+        X = validate_data(self, X, reset=False, dtype=float)
         y_pred = np.full(
             shape=len(X), fill_value=self.classes_[0],
             dtype=self.classes_.dtype
         )
 
-        # XXX fix
+        for i, x in enumerate(X):
+            distances = np.sum((self.X_ - x)**2, axis=1)
+            y_pred[i] = self.y_[np.argmin(distances)]
+
         return y_pred
 
     def score(self, X, y):
-        """Write docstring.
+        """Calculate the classification accuracy.
 
-        And describe parameters
+        Parameters
+        ----------
+        X : ndarray
+            Test features.
+        y : ndarray
+            True labels.
+
+        Returns
+        -------
+        float
+            Classification accuracy.
         """
         X, y = check_X_y(X, y)
         y_pred = self.predict(X)
 
-        # XXX fix
-        return y_pred.sum()
+        return np.mean(y_pred == y)
