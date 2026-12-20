@@ -74,7 +74,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         y_pred : ndarray of shape (n_samples,)
             The prediction of the model.
         """
-        
+
         check_is_fitted(self)
         X = validate_data(self, X, reset=False)
         y_pred = np.full(
@@ -99,7 +99,7 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
 
         y : ndarray of shape (n_samples,)
             Testing target labels.
-        
+
         Returns
         -------
         accuracy : float
