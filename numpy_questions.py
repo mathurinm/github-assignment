@@ -48,8 +48,6 @@ def max_index(X):
     max_i = 0
     max_j = 0
 
-    # DONE
-
     while i < X.shape[0]:
         j = 0
         while j < X.shape[1]:
@@ -59,8 +57,6 @@ def max_index(X):
                 max_j = j
             j += 1
         i += 1
-
-
 
     return max_i, max_j
 
@@ -82,6 +78,7 @@ def wallis_product(n_terms):
     pi : float
         The approximation of order `n_terms` of pi using the Wallis product.
     """
+
     pi = 1
 
     if n_terms == 0:
