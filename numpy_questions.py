@@ -43,7 +43,7 @@ def max_index(X):
         raise ValueError("The shape is not 2D")
     i, j = np.unravel_index(np.argmax(X), X.shape)
     return int(i), int(j)
-   
+
 
 def wallis_product(n_terms):
     """Implement the Wallis product to compute an approximation of pi.
