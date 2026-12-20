@@ -17,6 +17,7 @@ errors by calling `flake8` at the root of the repo.
 """
 import numpy as np
 
+
 def max_index(X):
     """Return the index of the maximum in a numpy array.
 
@@ -58,6 +59,7 @@ def max_index(X):
         i += 1
 
     return max_i, max_j
+
 
 def wallis_product(n_terms):
     """Implement the Wallis product to compute an approximation of pi.
