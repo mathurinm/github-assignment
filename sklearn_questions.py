@@ -29,7 +29,7 @@ from sklearn.utils.multiclass import check_classification_targets
 
 
 class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
-    """OneNearestNeighbor classifier"""
+    """OneNearestNeighbor classifier."""
 
     def __init__(self):  # noqa: D107
         pass
@@ -51,7 +51,6 @@ class OneNearestNeighbor(ClassifierMixin, BaseEstimator):
         self : model
             The trained OneNearestNeighbor model.
         """
-
         X, y = validate_data(self, X, y)
         check_classification_targets(y)
         self.classes_ = np.unique(y)
