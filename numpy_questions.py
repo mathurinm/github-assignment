@@ -17,7 +17,6 @@ errors by calling `flake8` at the root of the repo.
 """
 import numpy as np
 
-
 def max_index(X):
     """Return the index of the maximum in a numpy array.
 
@@ -38,9 +37,9 @@ def max_index(X):
         if the shape is not 2D.
     """
 
-    if not(isinstance(X, np.ndarray)) or X.ndim != 2:
+    if not isinstance(X, np.ndarray) or X.ndim != 2:
         raise ValueError("X must be a 2D numpy array")
-    
+
     i = 0
     j = 0
 
@@ -59,7 +58,6 @@ def max_index(X):
         i += 1
 
     return max_i, max_j
-
 
 def wallis_product(n_terms):
     """Implement the Wallis product to compute an approximation of pi.
