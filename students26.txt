@@ -52,7 +52,7 @@ Lucas	Lonegro Gurfinkel X
 Elisa	Marlow X
 Mathurin	Massias
 Martin	Michaut X
-Jana	Naaman
+Jana	Naaman X
 Rita	Najeddine
 Abdelilah	Nossair X
 Brendan	O'Sullivan X
